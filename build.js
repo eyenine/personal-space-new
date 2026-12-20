@@ -65,7 +65,10 @@ function main() {
   const pubById = byId(publications);
 
   // ---- Cover Sheet ----
-  const currentResearch = research.find((r) => r.chapter === "current") || research[0];
+  const currentResearch =
+    research.find((r) => r.featured && r.chapter === "current") ||
+    research.find((r) => r.chapter === "current") ||
+    research[0];
   const latestPub = [...publications].sort((a, b) => (a.date < b.date ? 1 : -1))[0];
   const currentRole = experience.find((e) => e.id === "ra-uh") || experience[0];
   const currentEdu = education.find((e) => e.id === "phd-uh") || education[0];

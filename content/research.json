@@ -1,5 +1,28 @@
 [
   {
+    "id": "post-quantum-security",
+    "type": "research",
+    "chapter": "current",
+    "featured": true,
+    "title": "Quantum Security, Quantum Cryptography & PQC",
+    "slug": "post-quantum-security",
+    "tags": [
+      "Quantum Computing Security",
+      "Quantum Cryptography",
+      "PQC in Transportation Systems",
+      "Embedded Systems Security"
+    ],
+    "status": "emerging",
+    "since": "Fall 2026",
+    "summary": "Quantum computing and its security implications, quantum cryptography, and post-quantum cryptography (PQC) for transportation and embedded systems.",
+    "meta": {
+      "problem": "Advances in quantum computing introduce severe security risks—from breaking widely deployed public-key cryptography and enabling harvest-now, decrypt-later attacks to security challenges within quantum computing systems themselves—while transportation and embedded systems operate under strict latency, memory, and power constraints.",
+      "motivation": "Transportation infrastructure, connected vehicles, and embedded controllers remain deployed for decades. Securing them for the quantum era requires bridging quantum computing security analysis, quantum cryptography, and practical post-quantum cryptography (PQC) on constrained hardware.",
+      "currentWork": "Investigating quantum computing security issues, quantum cryptography protocols, and the design, benchmarking, and integration of post-quantum cryptography (PQC) for transportation systems and embedded systems.",
+      "futureDirections": "Lightweight PQC key exchange and signatures for embedded ECUs and V2X links; side-channel-resistant PQC implementations; quantum-resilient security migration for intelligent transportation systems."
+    }
+  },
+  {
     "id": "cybersecurity-ai-security",
     "type": "research",
     "chapter": "current",
@@ -48,23 +71,6 @@
       "motivation": "A natural extension of working with sensitive medical imaging data during my BSc: the privacy constraints there and in connected-vehicle telemetry rhyme more than they differ.",
       "currentWork": "Just beginning: surveying federated learning approaches for adversarial robustness and privacy guarantees relevant to CAV and ITS data.",
       "futureDirections": "Federated intrusion detection across vehicle fleets; differential privacy guarantees for shared transportation models."
-    }
-  },
-  {
-    "id": "post-quantum-security",
-    "type": "research",
-    "chapter": "current",
-    "title": "Post-Quantum & Quantum Cryptography",
-    "slug": "post-quantum-security",
-    "tags": ["Quantum Cryptography", "Post-Quantum Security"],
-    "status": "emerging",
-    "since": "Fall 2026",
-    "summary": "Preparing today's cryptographic infrastructure, including the systems that will secure tomorrow's connected vehicles, for a post-quantum world.",
-    "meta": {
-      "problem": "Widely deployed public-key cryptography is vulnerable to sufficiently large quantum computers, and long-lived infrastructure (transportation systems included) needs to migrate well before that threat materializes.",
-      "motivation": "A longer-horizon complement to the applied security work above: the systems being secured today need cryptographic foundations that will still hold in fifteen years.",
-      "currentWork": "Just beginning: building foundational knowledge in lattice-based and other post-quantum cryptographic schemes.",
-      "futureDirections": "Post-quantum key exchange for resource-constrained V2X devices; migration strategies for legacy transportation-security infrastructure."
     }
   },
   {

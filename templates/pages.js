@@ -700,18 +700,25 @@ function placeCard(item) {
         </div>
         <div class="place-video-grid">
           ${videos
-            .map(
-              (v, idx) => `
+            .map((v, idx) => {
+              const isDrive = Boolean(v.embedUrl) || /^https:\/\/drive\.google\.com\/file\/d\/[^/]+\/preview/i.test(v.src || "");
+              const playerHtml = isDrive
+                ? `<iframe src="${esc(v.embedUrl || v.src)}" title="${esc(v.title || `${item.title} - Clip ${idx + 1}`)}" loading="lazy" allow="autoplay; fullscreen" allowfullscreen></iframe>`
+                : `<video controls preload="none" playsinline src="${u(v.src)}"></video>`;
+              const captionRight = isDrive
+                ? `<a class="place-clip-link" href="${esc(v.viewUrl || (v.src || "").replace(/\/preview(?:\?.*)?$/, "/view"))}" target="_blank" rel="noopener">Open in Drive ${icon("arrow-up-right")}</a>`
+                : `<span class="place-clip-name">${esc(v.label || (v.src || "").split("/").pop().replace(/\.[^.]+$/, ""))}</span>`;
+              return `
             <div class="place-video-item">
               <div class="place-video-frame">
-                <video controls preload="none" playsinline src="${u(v.src)}"></video>
+                ${playerHtml}
               </div>
               <div class="place-video-caption mono">
                 <span class="place-clip-tag">Clip ${idx + 1}</span>
-                <span class="place-clip-name">${esc(v.src.split("/").pop().replace(/\.[^.]+$/, ""))}</span>
+                ${captionRight}
               </div>
-            </div>`
-            )
+            </div>`;
+            })
             .join("")}
         </div>
       </div>`
@@ -727,8 +734,8 @@ function placeCard(item) {
           ${photos
             .map(
               (img, idx) => `
-            <a class="place-photo-item glightbox" href="${u(img.src)}" data-gallery="place-${esc(item.id)}" data-title="${esc(item.title)} (${idx + 1}/${photos.length})">
-              <img src="${u(img.src)}" alt="${esc(item.title)} photo ${idx + 1}" loading="lazy">
+            <a class="place-photo-item glightbox" href="${u(img.src)}" data-type="image" data-gallery="place-${esc(item.id)}" data-title="${esc(item.title)} (${idx + 1}/${photos.length})">
+              <img src="${u(img.thumb || img.src)}" alt="${esc(item.title)} photo ${idx + 1}" loading="lazy" referrerpolicy="no-referrer">
               <span class="place-photo-overlay" aria-hidden="true">${icon("arrows-fullscreen")}</span>
             </a>`
             )
