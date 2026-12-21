@@ -59,6 +59,8 @@ function main() {
   const movies = readJSON("movies.json");
   const tv = readJSON("tv.json");
   const books = readJSON("books.json");
+  // Books are hidden for now. Set SHOW_BOOKS to true to bring the section back.
+  const SHOW_BOOKS = false;
   const places = readJSON("places.json");
 
   const researchById = byId(research);
@@ -192,11 +194,13 @@ function main() {
     T.layout(site, {
       title: "Off the Record",
       activeId: "otr",
-      description: "Movies, books, places, gallery, and journal: life beyond the lab.",
+      description: SHOW_BOOKS
+        ? "Movies, books, places, gallery, and journal: life beyond the lab."
+        : "Movies, TV, places, gallery, and journal: life beyond the lab.",
       body: P.offTheRecordHubPage(site, {
         movies: movies.length,
         tv: tv.length,
-        books: books.length,
+        books: SHOW_BOOKS ? books.length : undefined,
         places: places.length,
         gallery: gallery.length,
         journal: journal.length,
@@ -236,7 +240,7 @@ function main() {
     })
   );
 
-  writePage(
+  if (SHOW_BOOKS) writePage(
     "off-the-record/books",
     T.layout(site, {
       title: "Books",

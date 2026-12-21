@@ -81,7 +81,7 @@ function coverSheetPage(site, ctx) {
   <a class="bento-card bento-wide" href="${u("/off-the-record/")}">
     <div class="exhibit-top">${typeTag("life")}</div>
     <p class="bento-label mono">Beyond the lab</p>
-    <h3 class="bento-title-sm">Off the Record: movies, books, places, and the rest of it.</h3>
+    <h3 class="bento-title-sm">Off the Record: movies, TV, places, and the rest of it.</h3>
   </a>
   </section>
 </div>
@@ -613,7 +613,7 @@ function offTheRecordHubPage(site, counts) {
     { href: "/off-the-record/places/", label: "Places", icon: "geo-alt", n: counts.places, desc: "Houston and beyond, as I explore it." },
     { href: "/off-the-record/gallery/", label: "Gallery", icon: "images", n: counts.gallery, desc: "Drawings, recitation, and song covers." },
     { href: "/off-the-record/journal/", label: "Journal", icon: "journal-text", n: counts.journal, desc: "Short, unfiltered thoughts." },
-  ];
+  ].filter((s) => s.n !== undefined); // a section with no count (e.g. hidden Books) is left out
   return `
 <section class="folder-head">
   ${eyebrow("Off the Record")}

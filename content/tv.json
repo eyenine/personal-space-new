@@ -3,36 +3,405 @@
     "id": "breaking-bad",
     "type": "tv",
     "title": "Breaking Bad",
-    "sample": true,
-    "tags": ["Crime", "Drama"],
-    "summary": "A placeholder entry: swap in your own watched list whenever you're ready.",
-    "meta": { "status": "Completed", "seasonsWatched": 5, "rating": 5 }
+    "tags": [
+      "Crime",
+      "Drama"
+    ],
+    "summary": "Watched.",
+    "meta": {
+      "year": 2008,
+      "genre": "Crime / Drama",
+      "status": "Watched"
+    }
   },
   {
-    "id": "dark",
+    "id": "better-call-saul",
     "type": "tv",
-    "title": "Dark",
-    "sample": true,
-    "tags": ["Sci-Fi", "Mystery"],
-    "summary": "A placeholder entry: swap in your own watched list whenever you're ready.",
-    "meta": { "status": "Completed", "seasonsWatched": 3, "rating": 5 }
+    "title": "Better Call Saul",
+    "tags": [
+      "Crime",
+      "Drama"
+    ],
+    "summary": "Watched.",
+    "meta": {
+      "year": 2015,
+      "genre": "Crime / Drama",
+      "status": "Watched"
+    }
+  },
+  {
+    "id": "game-of-thrones",
+    "type": "tv",
+    "title": "Game of Thrones",
+    "tags": [
+      "Fantasy",
+      "Drama"
+    ],
+    "summary": "Watched.",
+    "meta": {
+      "year": 2011,
+      "genre": "Fantasy / Drama",
+      "status": "Watched"
+    }
+  },
+  {
+    "id": "the-sopranos",
+    "type": "tv",
+    "title": "The Sopranos",
+    "tags": [
+      "Crime",
+      "Drama"
+    ],
+    "summary": "Watched.",
+    "meta": {
+      "year": 1999,
+      "genre": "Crime / Drama",
+      "status": "Watched"
+    }
+  },
+  {
+    "id": "the-wire",
+    "type": "tv",
+    "title": "The Wire",
+    "tags": [
+      "Crime",
+      "Drama"
+    ],
+    "summary": "Watched.",
+    "meta": {
+      "year": 2002,
+      "genre": "Crime / Drama",
+      "status": "Watched"
+    }
+  },
+  {
+    "id": "band-of-brothers",
+    "type": "tv",
+    "title": "Band of Brothers",
+    "tags": [
+      "War",
+      "Miniseries"
+    ],
+    "summary": "Watched.",
+    "meta": {
+      "year": 2001,
+      "genre": "War / Miniseries",
+      "status": "Watched"
+    }
+  },
+  {
+    "id": "chernobyl",
+    "type": "tv",
+    "title": "Chernobyl",
+    "tags": [
+      "History",
+      "Miniseries"
+    ],
+    "summary": "Watched.",
+    "meta": {
+      "year": 2019,
+      "genre": "History / Miniseries",
+      "status": "Watched"
+    }
   },
   {
     "id": "sherlock",
     "type": "tv",
     "title": "Sherlock",
-    "sample": true,
-    "tags": ["Mystery", "Crime"],
-    "summary": "A placeholder entry: swap in your own watched list whenever you're ready.",
-    "meta": { "status": "Completed", "seasonsWatched": 4, "rating": 4 }
+    "tags": [
+      "Mystery",
+      "Crime"
+    ],
+    "summary": "Watched.",
+    "meta": {
+      "year": 2010,
+      "genre": "Mystery / Crime",
+      "status": "Watched"
+    }
   },
   {
-    "id": "attack-on-titan",
+    "id": "true-detective",
     "type": "tv",
-    "title": "Attack on Titan",
-    "sample": true,
-    "tags": ["Anime", "Action"],
-    "summary": "A placeholder entry: swap in your own watched list whenever you're ready.",
-    "meta": { "status": "Completed", "seasonsWatched": 4, "rating": 5 }
+    "title": "True Detective",
+    "tags": [
+      "Crime",
+      "Mystery"
+    ],
+    "summary": "Watched.",
+    "meta": {
+      "year": 2014,
+      "genre": "Crime / Mystery",
+      "status": "Watched"
+    }
+  },
+  {
+    "id": "dexter",
+    "type": "tv",
+    "title": "Dexter",
+    "tags": [
+      "Crime",
+      "Thriller"
+    ],
+    "summary": "Watched.",
+    "meta": {
+      "year": 2006,
+      "genre": "Crime / Thriller",
+      "status": "Watched"
+    }
+  },
+  {
+    "id": "peaky-blinders",
+    "type": "tv",
+    "title": "Peaky Blinders",
+    "tags": [
+      "Crime",
+      "Period Drama"
+    ],
+    "summary": "Watched.",
+    "meta": {
+      "year": 2013,
+      "genre": "Crime / Period Drama",
+      "status": "Watched"
+    }
+  },
+  {
+    "id": "prison-break",
+    "type": "tv",
+    "title": "Prison Break",
+    "tags": [
+      "Action",
+      "Thriller"
+    ],
+    "summary": "Watched.",
+    "meta": {
+      "year": 2005,
+      "genre": "Action / Thriller",
+      "status": "Watched"
+    }
+  },
+  {
+    "id": "money-heist",
+    "type": "tv",
+    "title": "Money Heist",
+    "tags": [
+      "Heist",
+      "Thriller"
+    ],
+    "summary": "Watched.",
+    "meta": {
+      "year": 2017,
+      "genre": "Heist / Thriller",
+      "status": "Watched"
+    }
+  },
+  {
+    "id": "the-night-manager",
+    "type": "tv",
+    "title": "The Night Manager",
+    "tags": [
+      "Spy",
+      "Thriller"
+    ],
+    "summary": "Watched.",
+    "meta": {
+      "year": 2016,
+      "genre": "Spy / Thriller",
+      "status": "Watched"
+    }
+  },
+  {
+    "id": "dark",
+    "type": "tv",
+    "title": "Dark",
+    "tags": [
+      "Sci-Fi",
+      "Mystery"
+    ],
+    "summary": "Watched.",
+    "meta": {
+      "year": 2017,
+      "genre": "Sci-Fi / Mystery",
+      "status": "Watched"
+    }
+  },
+  {
+    "id": "stranger-things",
+    "type": "tv",
+    "title": "Stranger Things",
+    "tags": [
+      "Sci-Fi",
+      "Horror"
+    ],
+    "summary": "Watched.",
+    "meta": {
+      "year": 2016,
+      "genre": "Sci-Fi / Horror",
+      "status": "Watched"
+    }
+  },
+  {
+    "id": "the-witcher",
+    "type": "tv",
+    "title": "The Witcher",
+    "tags": [
+      "Fantasy",
+      "Action"
+    ],
+    "summary": "Watched.",
+    "meta": {
+      "year": 2019,
+      "genre": "Fantasy / Action",
+      "status": "Watched"
+    }
+  },
+  {
+    "id": "house-of-the-dragon",
+    "type": "tv",
+    "title": "House of the Dragon",
+    "tags": [
+      "Fantasy",
+      "Drama"
+    ],
+    "summary": "Watched.",
+    "meta": {
+      "year": 2022,
+      "genre": "Fantasy / Drama",
+      "status": "Watched"
+    }
+  },
+  {
+    "id": "friends",
+    "type": "tv",
+    "title": "Friends",
+    "tags": [
+      "Sitcom",
+      "Comedy"
+    ],
+    "summary": "Watched.",
+    "meta": {
+      "year": 1994,
+      "genre": "Sitcom / Comedy",
+      "status": "Watched"
+    }
+  },
+  {
+    "id": "the-office-us",
+    "type": "tv",
+    "title": "The Office (US)",
+    "tags": [
+      "Sitcom",
+      "Comedy"
+    ],
+    "summary": "Watched.",
+    "meta": {
+      "year": 2005,
+      "genre": "Sitcom / Comedy",
+      "status": "Watched"
+    }
+  },
+  {
+    "id": "how-i-met-your-mother",
+    "type": "tv",
+    "title": "How I Met Your Mother",
+    "tags": [
+      "Sitcom",
+      "Comedy"
+    ],
+    "summary": "Watched.",
+    "meta": {
+      "year": 2005,
+      "genre": "Sitcom / Comedy",
+      "status": "Watched"
+    }
+  },
+  {
+    "id": "modern-family",
+    "type": "tv",
+    "title": "Modern Family",
+    "tags": [
+      "Sitcom",
+      "Comedy"
+    ],
+    "summary": "Watched.",
+    "meta": {
+      "year": 2009,
+      "genre": "Sitcom / Comedy",
+      "status": "Watched"
+    }
+  },
+  {
+    "id": "the-big-bang-theory",
+    "type": "tv",
+    "title": "The Big Bang Theory",
+    "tags": [
+      "Sitcom",
+      "Comedy"
+    ],
+    "summary": "Watched.",
+    "meta": {
+      "year": 2007,
+      "genre": "Sitcom / Comedy",
+      "status": "Watched"
+    }
+  },
+  {
+    "id": "ted-lasso",
+    "type": "tv",
+    "title": "Ted Lasso",
+    "tags": [
+      "Comedy",
+      "Sports"
+    ],
+    "summary": "Watched.",
+    "meta": {
+      "year": 2020,
+      "genre": "Comedy / Sports",
+      "status": "Watched"
+    }
+  },
+  {
+    "id": "vikings",
+    "type": "tv",
+    "title": "Vikings",
+    "tags": [
+      "Historical",
+      "Action"
+    ],
+    "summary": "Watched.",
+    "meta": {
+      "year": 2013,
+      "genre": "Historical / Action",
+      "status": "Watched"
+    }
+  },
+  {
+    "id": "the-tudors",
+    "type": "tv",
+    "title": "The Tudors",
+    "tags": [
+      "Historical",
+      "Drama"
+    ],
+    "summary": "Watched.",
+    "meta": {
+      "year": 2007,
+      "genre": "Historical / Drama",
+      "status": "Watched"
+    }
+  },
+  {
+    "id": "house-of-cards",
+    "type": "tv",
+    "title": "House of Cards",
+    "tags": [
+      "Political",
+      "Drama"
+    ],
+    "summary": "Watched.",
+    "meta": {
+      "year": 2013,
+      "genre": "Political / Drama",
+      "status": "Watched"
+    }
   }
 ]
