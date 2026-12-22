@@ -14,7 +14,16 @@
     "title": "Bachelor of Science in ICT",
     "slug": "bsc-iit-ju",
     "tags": ["Jahangirnagar University"],
-    "summary": "Institute of Information Technology, Jahangirnagar University. CGPA 3.77 / 4.0.",
-    "meta": { "org": "Institute of Information Technology, Jahangirnagar University", "startDate": "2019", "endDate": "2024", "gpa": "3.77/4.0" }
+    "summary": "Institute of Information Technology, Jahangirnagar University.",
+    "meta": { "org": "Institute of Information Technology, Jahangirnagar University", "startDate": "2019", "endDate": "2024" }
+  },
+  {
+    "id": "hsc-dhaka-college",
+    "type": "education",
+    "title": "Higher Secondary Certificate (HSC) in Science",
+    "slug": "hsc-dhaka-college",
+    "tags": ["Dhaka College"],
+    "summary": "Higher secondary education in the Science group, Dhaka College.",
+    "meta": { "org": "Dhaka College" }
   }
 ]

@@ -85,6 +85,21 @@ ${footer(site)}
 `;
 }
 
+// Minimal page that sends visitors on to another internal page.
+function redirectPage(href) {
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Page moved</title>
+<meta name="robots" content="noindex">
+<meta http-equiv="refresh" content="0; url=${u(href)}">
+</head>
+<body><p>This page has moved. <a href="${u(href)}">Continue</a>.</p></body>
+</html>
+`;
+}
+
 function skipLink() {
   return `<a class="skip-link" href="#main">Skip to content</a>`;
 }
@@ -196,5 +211,5 @@ function backlink(href, label) {
 
 module.exports = {
   esc, url, u, setBasePath, icon, layout, header, footer, chips, typeTag, sampleTag, stars, statusPill,
-  exhibitCard, grid, eyebrow, specList, linkList, backlink,
+  exhibitCard, grid, eyebrow, specList, linkList, backlink, redirectPage,
 };

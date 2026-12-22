@@ -90,7 +90,7 @@ function main() {
   const aboutHtml = T.layout(site, {
     title: "About Me",
     activeId: "transition",
-    description: "About MD Zuleyenine Ibne Noman: From software engineering to cybersecurity and AI systems research at the University of Houston.",
+    description: "About MD Zuleyenine Ibne Noman: From software engineering to quantum security, post-quantum cryptography, and AI security research at the University of Houston.",
     body: P.transitionPage(site),
   });
   writePage("transition", aboutHtml);
@@ -101,11 +101,18 @@ function main() {
     T.layout(site, {
       title: "Research",
       activeId: "research",
-      description: "Cybersecurity, AI, and transportation-security research at the University of Houston, plus a prior chapter in biomedical AI.",
+      description: P.SHOW_RESEARCH_DETAILS
+        ? "Cybersecurity, AI, and transportation-security research at the University of Houston, plus a prior chapter in biomedical AI."
+        : "Research interests in cybersecurity, AI, and transportation security at the University of Houston.",
       body: P.researchLandingPage(site, research),
     })
   );
   research.forEach((item) => {
+    if (!P.SHOW_RESEARCH_DETAILS) {
+      // Replaces any previously published detail page, so old links still land somewhere useful.
+      writePage(`research/${item.slug}`, T.redirectPage("/research/"));
+      return;
+    }
     const related = (item.meta.relatedPublications || []).map((id) => pubById[id]).filter(Boolean);
     writePage(
       `research/${item.slug}`,
@@ -184,7 +191,7 @@ function main() {
     T.layout(site, {
       title: "Education",
       activeId: "education",
-      description: "Education, from Jahangirnagar University to the University of Houston.",
+      description: "Education, from Dhaka College to the University of Houston.",
       body: P.educationPage(site, education),
     })
   );

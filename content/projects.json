@@ -1,5 +1,65 @@
 [
   {
+    "id": "nourish-ai",
+    "type": "project",
+    "title": "Nourish AI: Near-Date Food Rescue",
+    "slug": "nourish-ai",
+    "tags": ["React", "Spring Boot", "Optimization", "Engineering"],
+    "summary": "A decision-support tool that matches near-date food to partner agencies and plans its transport, with staff approving every offer. Built for the Montgomery County Food Bank problem at the Houston Claude Code Impact Lab.",
+    "links": [{ "label": "View Code", "url": "https://github.com/eyenine/Near-Date-Food-Rescue" }],
+    "meta": { "category": "engineering", "stack": ["Java", "Spring Boot", "React", "Vite"] }
+  },
+  {
+    "id": "scenemind",
+    "type": "project",
+    "title": "SceneMind",
+    "slug": "scenemind",
+    "tags": ["Python", "Vector Search", "Gemini", "Engineering"],
+    "summary": "A discovery app that finds films, series, and manga by mood and theme rather than title or genre, using Gemini embeddings and MongoDB Atlas Vector Search. Built for the Google Cloud Rapid Agent Hackathon.",
+    "links": [{ "label": "View Code", "url": "https://github.com/eyenine/scenemind" }],
+    "meta": { "category": "engineering", "stack": ["Python", "FastAPI", "Next.js", "MongoDB Atlas", "Gemini"] }
+  },
+  {
+    "id": "job-platform-microservices",
+    "type": "project",
+    "title": "Job Platform: Monolith to Microservices",
+    "slug": "job-platform-microservices",
+    "tags": ["Spring Boot", "Docker", "Kubernetes", "Engineering"],
+    "summary": "A learning project that splits a Spring Boot job-listing app into job, company, and review services, with an API gateway, service discovery, RabbitMQ messaging, and Zipkin tracing.",
+    "links": [{ "label": "View Code", "url": "https://github.com/eyenine/Java-Spring-Boot-Microservices-with-k8s-Docker-AWS-Monolithic-to-Microservices" }],
+    "meta": { "category": "engineering", "stack": ["Java", "Spring Boot", "Spring Cloud", "RabbitMQ", "PostgreSQL", "Docker", "Kubernetes"] }
+  },
+  {
+    "id": "quran-web-app",
+    "type": "project",
+    "title": "Quran Web App",
+    "slug": "quran-web-app",
+    "tags": ["React", "TypeScript", "Tailwind CSS", "Engineering"],
+    "summary": "A web app for reading, searching, and listening to the Quran, with translations, tafsir, verse notes, bookmarks, and audio recitation.",
+    "links": [{ "label": "View Code", "url": "https://github.com/eyenine/Quran-web-app-pet-project" }],
+    "meta": { "category": "engineering", "stack": ["React", "TypeScript", "TanStack Query", "Tailwind CSS"] }
+  },
+  {
+    "id": "hadith-web-app",
+    "type": "project",
+    "title": "HadithDB",
+    "slug": "hadith-web-app",
+    "tags": ["React", "Vite", "PWA", "Engineering"],
+    "summary": "A browser for 6,000 hadiths drawn from the six major collections, in Arabic, English, and Bengali, with search, topic filters, and bookmarks.",
+    "links": [{ "label": "View Code", "url": "https://github.com/eyenine/Hadith-Web-App" }],
+    "meta": { "category": "engineering", "stack": ["React", "JavaScript", "Vite"] }
+  },
+  {
+    "id": "salat-tracker",
+    "type": "project",
+    "title": "Salat Tracker",
+    "slug": "salat-tracker",
+    "tags": ["React Native", "Expo", "SQLite", "Engineering"],
+    "summary": "A mobile app that calculates daily prayer times from location, sends reminders, and logs prayers on the device, including missed ones to make up.",
+    "links": [{ "label": "View Code", "url": "https://github.com/eyenine/Salat_track_app" }],
+    "meta": { "category": "engineering", "stack": ["React Native", "TypeScript", "Expo", "SQLite"] }
+  },
+  {
     "id": "ecommerce-system",
     "type": "project",
     "title": "E-commerce System",

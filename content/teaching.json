@@ -14,5 +14,37 @@
     "summary": "Fundamental operating system concepts, architecture, and core functions.",
     "videoId": "56Zs6cEDuFg",
     "url": "https://www.youtube.com/watch?v=56Zs6cEDuFg&t=3273s"
+  },
+  {
+    "id": "teaching-system-design-playlist",
+    "type": "teaching",
+    "title": "System Design Learning",
+    "summary": "A Bangla tutorial series on high-level system design, SQL vs NoSQL, sharding, replication, normalization, and query optimization.",
+    "playlistId": "PLIfrg5WfI5pGMMwMTq4jAXVtC09v6qcG0",
+    "url": "https://www.youtube.com/playlist?list=PLIfrg5WfI5pGMMwMTq4jAXVtC09v6qcG0"
+  },
+  {
+    "id": "teaching-computer-network-playlist",
+    "type": "teaching",
+    "title": "Computer Network",
+    "summary": "Bangla tutorials on computer network basics, the OSI model, TCP/IP, and the physical layer.",
+    "playlistId": "PLIfrg5WfI5pEtci2jJUXLxkUvYpZ89p10",
+    "url": "https://www.youtube.com/playlist?list=PLIfrg5WfI5pEtci2jJUXLxkUvYpZ89p10"
+  },
+  {
+    "id": "teaching-book-summary-playlist",
+    "type": "teaching",
+    "title": "Book Summary and Review",
+    "summary": "Book summaries and reviews in Bangla, starting with The Book Thief.",
+    "playlistId": "PLIfrg5WfI5pF0-4HlHRO48lUHM8ZUT-yw",
+    "url": "https://www.youtube.com/playlist?list=PLIfrg5WfI5pF0-4HlHRO48lUHM8ZUT-yw"
+  },
+  {
+    "id": "teaching-tech-discussion-playlist",
+    "type": "teaching",
+    "title": "সহজ বাংলায় টেকনোলজি নিয়ে আলোচনা।",
+    "summary": "Technology discussions in simple Bangla, covering AI, cybersecurity, blockchain, and quantum topics.",
+    "playlistId": "PLfkG9_Z43_JA",
+    "url": "https://www.youtube.com/playlist?list=PLfkG9_Z43_JA"
   }
 ]

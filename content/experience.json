@@ -1,5 +1,14 @@
 [
   {
+    "id": "acting-manager-cyber-care",
+    "type": "experience",
+    "title": "Acting Temporary Manager",
+    "slug": "acting-temporary-manager-cyber-care",
+    "tags": ["CYBER-CARE", "University of Houston"],
+    "summary": "Served as acting temporary manager of the CYBER-CARE center.",
+    "meta": { "org": "CYBER-CARE Center, University of Houston", "startDate": "2026-11-01", "endDate": "2026-12-01", "link": null }
+  },
+  {
     "id": "ra-uh",
     "type": "experience",
     "title": "Research Assistant",

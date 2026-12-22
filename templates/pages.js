@@ -2,13 +2,21 @@
 const T = require("./site.js");
 const { esc, url, u, icon, chips, typeTag, sampleTag, stars, statusPill, exhibitCard, grid, eyebrow, specList, linkList, backlink } = T;
 
+// Research details (write-ups and prior projects) are hidden for now: the
+// Research page shows only the interest cards. Set to true to bring them back.
+const SHOW_RESEARCH_DETAILS = false;
+
+function researchHref(item) {
+  return SHOW_RESEARCH_DETAILS ? `/research/${item.slug}/` : "/research/";
+}
+
 function fmtDate(d) {
   if (!d) return "";
   const parts = String(d).split("-");
   if (parts.length === 1) return parts[0];
   const dt = new Date(d);
   if (isNaN(dt)) return d;
-  return dt.toLocaleDateString("en-US", { year: "numeric", month: "long" });
+  return dt.toLocaleDateString("en-US", { year: "numeric", month: "long", timeZone: "UTC" });
 }
 
 // ---------------------------------------------------------------------------
@@ -48,7 +56,7 @@ function coverSheetPage(site, ctx) {
   </section>
 
   <section class="bento" aria-label="Now">
-  <a class="bento-card bento-lg" href="${u(`/research/${currentResearch.slug}/`)}">
+  <a class="bento-card bento-lg" href="${u(researchHref(currentResearch))}">
     <div class="exhibit-top">${typeTag("now")}</div>
     <p class="bento-label mono">Current focus</p>
     <h2 class="bento-title">${esc(currentResearch.title)}</h2>
@@ -97,11 +105,12 @@ function transitionPage(site) {
   <div class="folder-head-inner">
     ${eyebrow("University of Houston · PhD Researcher Dossier")}
     <h1 class="about-hero-title">About Me</h1>
-    <p class="folder-desc about-hero-subtitle">From Mirpur to Houston: The engineering foundation, the turn to security research, and the principles that stay constant.</p>
+    <p class="folder-desc about-hero-subtitle">From Mirpur to Houston, and from lung scans to quantum security, I have carried one question with me: can people trust the systems they depend on?</p>
     <div class="about-meta-strip mono">
       <span class="about-meta-item"><i class="bi bi-geo-alt"></i> Houston, TX (ex-Dhaka)</span>
       <span class="about-meta-item"><i class="bi bi-mortarboard"></i> University of Houston · ECE PhD</span>
       <span class="about-meta-item"><i class="bi bi-shield-check"></i> CYBER-CARE Lab</span>
+      <span class="about-meta-item"><i class="bi bi-cpu"></i> Quantum Security &amp; PQC</span>
       <span class="about-meta-item"><i class="bi bi-terminal"></i> Ex-Synesis IT SWE</span>
     </div>
   </div>
@@ -130,6 +139,7 @@ function transitionPage(site) {
       <p>My path into research did not begin with cybersecurity.</p>
       <p>I studied Information and Communication Technology at the Institute of Information Technology, Jahangirnagar University. During my undergraduate years, I became increasingly interested in machine learning, computer vision, and the broader question of how we can build intelligent systems that people can actually trust.</p>
       <p>That curiosity eventually became my undergraduate thesis on explainable deep learning for lung cancer diagnosis using CT images. I spent about a year working with the LIDC-IDRI dataset, experimenting with transfer learning, ensemble models, preprocessing pipelines, and explainability techniques such as Grad-CAM.</p>
+      <p>Behind every scan in that dataset was a real person. That is why accuracy alone was never enough for me. I wanted the model to show its reasoning, so that a doctor could question it before a patient had to live with its answer.</p>
 
       <div class="about-feature-box">
         <div class="feature-box-top mono">
@@ -158,7 +168,7 @@ function transitionPage(site) {
     <div class="chapter-content">
       <p>After completing my bachelor's degree, I joined <strong>Synesis IT</strong> as a software engineer.</p>
       <p>That experience changed the way I thought about computing.</p>
-      <p>I was no longer building something primarily for an assignment or an experiment. I was working with large databases and nationally significant digital systems involving identity, subscriber, and device information. Systems such as <strong>CBVMP</strong> and <strong>NEIR</strong> made security feel much less theoretical.</p>
+      <p>I was no longer building something primarily for an assignment or an experiment. I was working with large databases and nationally significant digital systems involving identity, subscriber, and device information. Systems such as <strong>CBVMP</strong> and <strong>NEIR</strong> made security feel much less theoretical. Every record belonged to somebody, and that somebody was trusting the system to hold.</p>
       
       <div class="about-quote-card">
         <p class="quote-text">&ldquo;When a system operates at national scale, a seemingly small engineering decision can have consequences for a very large number of people.&rdquo;</p>
@@ -197,21 +207,45 @@ function transitionPage(site) {
 
       <p>My research interests now sit broadly at the intersection of <strong>cybersecurity and intelligent systems</strong>:</p>
       <div class="about-research-pills">
+        <span class="uh-pill">Quantum Security &amp; Post-Quantum Cryptography</span>
         <span class="uh-pill">AI/ML Security</span>
         <span class="uh-pill">Federated Learning Security</span>
         <span class="uh-pill">Cyber-Physical &amp; Transportation Security</span>
         <span class="uh-pill">Privacy-Preserving Systems</span>
-        <span class="uh-pill">Post-Quantum &amp; Quantum Cybersecurity</span>
       </div>
 
       <p>I am especially interested in research that connects theory with systems that can actually be built, attacked, tested, measured, and improved.</p>
     </div>
   </article>
 
+  <!-- The quantum question -->
+  <article class="about-chapter">
+    <div class="chapter-header">
+      <span class="chapter-num mono">05 / THE QUANTUM QUESTION</span>
+      <h2>A promise that has to outlive today's computers</h2>
+    </div>
+    <div class="chapter-content">
+      <p>When you send a private message, store a medical record, or unlock a car, cryptography is quietly making a promise on your behalf: this will stay safe.</p>
+      <p>A powerful enough quantum computer could break much of the public-key cryptography behind that promise. That machine does not exist yet, but the danger does not wait for it. Someone can copy encrypted data today, keep it, and open it years from now. Researchers call this <strong>harvest now, decrypt later</strong>.</p>
+      <p>A stolen password can be changed. A medical history cannot. Neither can the identity you were born with.</p>
+
+      <div class="about-central-thesis">
+        <span class="thesis-label mono">The Question, Carried Forward</span>
+        <h3 class="thesis-statement">Will the trust we build today still hold tomorrow?</h3>
+      </div>
+
+      <p>That question is now the focus of my research. I am studying the security of quantum computing itself, quantum cryptography, and <strong>post-quantum cryptography (PQC)</strong>, with a particular interest in bringing PQC to transportation and embedded systems.</p>
+      <p>A vehicle or a roadside controller can stay in service for decades, often relying on a small chip with little memory, little power, and no time to spare. Its protection has to be strong enough for a quantum future and light enough for the hardware already on the road. On the other side of that engineering problem is someone simply trying to get home safely.</p>
+      <p>There is a small symmetry in this, too. Many of the leading post-quantum schemes are built on lattices: regular patterns of points, repeating through space. I already draw geometric patterns for no particular reason. Now geometry is part of how I hope to keep people safe.</p>
+      <p>I am still early in this work, and there is far more to learn than I know today.</p>
+      <p class="about-highlight-p">But this is protection that has to be ready before anyone needs it.</p>
+    </div>
+  </article>
+
   <!-- The kind of researcher I want to become -->
   <article class="about-chapter">
     <div class="chapter-header">
-      <span class="chapter-num mono">05 / PHILOSOPHY &amp; VISION</span>
+      <span class="chapter-num mono">06 / PHILOSOPHY &amp; VISION</span>
       <h2>The kind of researcher I want to become</h2>
     </div>
     <div class="chapter-content">
@@ -238,14 +272,14 @@ function transitionPage(site) {
 
       <p class="triad-summary">I want my work to exist somewhere in the intersection of all three.</p>
 
-      <p>In the long run, I hope to work as a researcher and educator, contributing to security problems where artificial intelligence, distributed systems, critical infrastructure, and emerging technologies meet. Whatever particular research problems I end up pursuing, I want the work to remain grounded in one principle: <strong>technology becomes valuable only when people can depend on it.</strong></p>
+      <p>In the long run, I hope to work as a researcher and educator, contributing to security problems where quantum computing, artificial intelligence, distributed systems, and critical infrastructure meet. Whatever particular research problems I end up pursuing, I want the work to remain grounded in one principle: <strong>technology becomes valuable only when people can depend on it.</strong></p>
     </div>
   </article>
 
   <!-- Outside the lab -->
   <article class="about-chapter">
     <div class="chapter-header">
-      <span class="chapter-num mono">06 / LIFE &amp; BALANCE</span>
+      <span class="chapter-num mono">07 / LIFE &amp; BALANCE</span>
       <h2>Outside the lab</h2>
     </div>
     <div class="chapter-content">
@@ -270,7 +304,7 @@ function transitionPage(site) {
   <!-- What doesn't change -->
   <article class="about-chapter">
     <div class="chapter-header">
-      <span class="chapter-num mono">07 / CONSTANTS</span>
+      <span class="chapter-num mono">08 / CONSTANTS</span>
       <h2>What doesn't change</h2>
     </div>
     <div class="chapter-content">
@@ -282,6 +316,7 @@ function transitionPage(site) {
       <div class="about-unmoved-block">
         <p class="unmoved-lead">Some things did not change.</p>
         <p>I still draw geometric patterns for no particular reason. I still sing songs badly but mean every word. I still stop to photograph places that feel peaceful. And I still occasionally find myself awake with an idea that seems important enough to write down before morning.</p>
+        <p>And I still come back to the same question, whether I am looking at a lung scan or a quantum-safe key: can people trust what we build?</p>
       </div>
 
       <div class="about-otr-invitation">
@@ -303,6 +338,16 @@ function transitionPage(site) {
 // ---------------------------------------------------------------------------
 function researchLandingPage(site, items) {
   const current = items.filter((i) => i.chapter === "current");
+  if (!SHOW_RESEARCH_DETAILS) {
+    return `
+<section class="folder-head">
+  ${eyebrow("Research")}
+  <h1>Research interests</h1>
+  <p class="folder-desc">The areas I work on with the CYBER-CARE research environment at the University of Houston.</p>
+</section>
+${grid(current, (i) => exhibitCard(i))}
+`;
+  }
   const prior = items.filter((i) => i.chapter === "prior");
   return `
 <section class="folder-head">
@@ -385,7 +430,7 @@ ${backlink("/publications/", "All publications")}
     ["DOI", `<a href="https://doi.org/${esc(m.doi)}" target="_blank" rel="noopener">${esc(m.doi)}</a>`],
     ["Abstract", esc(m.abstract)],
   ])}
-  ${relatedResearch && relatedResearch.length ? `<h3 class="section-label mono">Grew out of</h3>${grid(relatedResearch, (r) => exhibitCard(r, { href: `/research/${r.slug}/` }))}` : ""}
+  ${relatedResearch && relatedResearch.length ? `<h3 class="section-label mono">Grew out of</h3>${grid(relatedResearch, (r) => exhibitCard(r, SHOW_RESEARCH_DETAILS ? { href: researchHref(r) } : {}))}` : ""}
   ${linkList(item.links)}
 </article>
 `;
@@ -399,10 +444,12 @@ function projectsPage(site, projects) {
 <section class="folder-head">
   ${eyebrow("Projects")}
   <h1>Two kinds of building</h1>
-  <p class="folder-desc">Research projects now live inside their own case folders under Research. This page holds the engineering work: built to ship, not to publish.</p>
+  <p class="folder-desc">${SHOW_RESEARCH_DETAILS ? "Research projects now live inside their own case folders under Research. " : ""}This page holds the engineering work: built to ship, not to publish.</p>
 </section>
 <h2 class="section-label mono">Research Projects</h2>
-<p class="folder-note">Filed under <a href="${u("/research/")}">Research</a> instead of duplicated here: start with the <a href="${u("/research/lung-nodule-classification/")}">Biomedical AI prior chapter</a>.</p>
+${SHOW_RESEARCH_DETAILS
+    ? `<p class="folder-note">Filed under <a href="${u("/research/")}">Research</a> instead of duplicated here: start with the <a href="${u("/research/lung-nodule-classification/")}">Biomedical AI prior chapter</a>.</p>`
+    : `<p class="folder-note">Published research is listed under <a href="${u("/publications/")}">Publications</a>.</p>`}
 <h2 class="section-label mono">Engineering Projects</h2>
 ${grid(projects, (p) => exhibitCard(p, { href: p.links[0].url }))}
 `;
@@ -453,12 +500,12 @@ function experiencePage(site, experience, achievements, teaching) {
   const teachingItems = teaching
     .map(
       (t) => `<div class="teach-card">
-        <div class="ratio-16x9"><iframe src="https://www.youtube.com/embed/${esc(t.videoId)}" title="${esc(t.title)}" loading="lazy" allowfullscreen></iframe></div>
+        <div class="ratio-16x9"><iframe src="https://www.youtube.com/embed/${t.playlistId ? "videoseries?list=" + esc(t.playlistId) : esc(t.videoId)}" title="${esc(t.title)}" loading="lazy" allowfullscreen></iframe></div>
         <div class="teach-content">
           <h4>${esc(t.title)}</h4>
           <p>${esc(t.summary)}</p>
           <div class="teach-footer">
-            <a class="btn btn-youtube" href="${esc(t.url)}" target="_blank" rel="noopener">${icon("youtube")} Watch Lecture</a>
+            <a class="btn btn-youtube" href="${esc(t.url)}" target="_blank" rel="noopener">${icon("youtube")} ${t.playlistId ? "Watch Playlist" : "Watch Lecture"}</a>
           </div>
         </div>
       </div>`
@@ -551,12 +598,12 @@ function contentCreationPage(site, teaching) {
   const teachingItems = teaching
     .map(
       (t) => `<div class="teach-card">
-        <div class="ratio-16x9"><iframe src="https://www.youtube.com/embed/${esc(t.videoId)}" title="${esc(t.title)}" loading="lazy" allowfullscreen></iframe></div>
+        <div class="ratio-16x9"><iframe src="https://www.youtube.com/embed/${t.playlistId ? "videoseries?list=" + esc(t.playlistId) : esc(t.videoId)}" title="${esc(t.title)}" loading="lazy" allowfullscreen></iframe></div>
         <div class="teach-content">
           <h4>${esc(t.title)}</h4>
           <p>${esc(t.summary)}</p>
           <div class="teach-footer">
-            <a class="btn btn-youtube" href="${esc(t.url)}" target="_blank" rel="noopener">${icon("youtube")} Watch Lecture</a>
+            <a class="btn btn-youtube" href="${esc(t.url)}" target="_blank" rel="noopener">${icon("youtube")} ${t.playlistId ? "Watch Playlist" : "Watch Lecture"}</a>
           </div>
         </div>
       </div>`
@@ -583,7 +630,7 @@ function educationPage(site, education) {
       (e) => `<li class="timeline-item">
         <div class="timeline-dot"></div>
         <div class="timeline-body">
-          <p class="timeline-date mono">${e.meta.startDate}${e.meta.endDate ? " – " + e.meta.endDate : e.meta.current ? " – Present" : ""}</p>
+          ${e.meta.startDate ? `<p class="timeline-date mono">${e.meta.startDate}${e.meta.endDate ? " – " + e.meta.endDate : e.meta.current ? " – Present" : ""}</p>` : ""}
           <h3>${esc(e.title)}</h3>
           <p class="timeline-org">${esc(e.meta.org)}</p>
           <p class="timeline-desc">${esc(e.summary)}</p>
@@ -596,7 +643,7 @@ function educationPage(site, education) {
 <section class="folder-head">
   ${eyebrow("Academic Background")}
   <h1>Education</h1>
-  <p class="folder-desc">Academic training from Jahangirnagar University to the University of Houston.</p>
+  <p class="folder-desc">Academic training from Dhaka College to the University of Houston.</p>
 </section>
 <ul class="timeline">${items}</ul>
 `;
@@ -869,6 +916,7 @@ function contactPage(site) {
 }
 
 module.exports = {
+  SHOW_RESEARCH_DETAILS,
   coverSheetPage, transitionPage, researchLandingPage, researchDetailPage,
   publicationsLandingPage, publicationDetailPage, projectsPage, experiencePage,
   achievementsPage, contentCreationPage, educationPage, offTheRecordHubPage, otrListPage, watchCard,
